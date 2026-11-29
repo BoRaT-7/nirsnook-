@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StringArt — Handmade String Art Store
 
-## Getting Started
+A Next.js 16 (App Router, Cache Components) + Tailwind CSS v4 storefront for handmade string art.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route | What it does |
+| --- | --- |
+| `/` | Hero slider, categories, custom-order banner, featured products, gallery, testimonials |
+| `/shop` | All products — filter by `?category=`, search `?q=`, `?sort=`, `?sale=1` |
+| `/categories` | All categories |
+| `/product/[slug]` | Product detail with size + quantity, Buy Now, related items |
+| `/custom-order` | Image upload / idea, style, size, thread & board pickers, live price |
+| `/gallery` | Filterable masonry gallery with lightbox (keyboard ←/→/Esc) |
+| `/cart`, `/checkout` | Cart with free-shipping meter; checkout with BD districts + COD/bKash/Nagad/Card |
+| `/wishlist`, `/login`, `/track-order` | Saved items, demo account, demo order tracking |
+| `/about`, `/contact`, `/faq`, `/shipping-policy`, `/returns`, `/privacy`, `/terms` | Content pages |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things live
 
-## Learn More
+- `src/lib/designs.ts` — **procedural string-art engine.** Every product image is SVG generated from shapes: nails are placed around a shape and threads are drawn between nails (only threads that stay inside the shape are kept). Add a new design by adding an entry to `DESIGNS`.
+- `src/components/StringArt.tsx` — renders a design on a wooden board (`animated` draws it thread by thread).
+- `src/lib/products.ts` — categories, products, testimonials, gallery items. Edit here to change the catalog.
+- `src/lib/store.ts` — cart / wishlist / user, saved to `localStorage`.
+- `src/app/globals.css` — brand colours and fonts (`@theme`).
 
-To learn more about Next.js, take a look at the following resources:
+## Not yet connected (demo behaviour)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Orders, custom-order requests, contact messages, newsletter sign-ups and login are handled in the browser only — nothing is sent to a server. Hook these up to your backend / payment gateway before going live. To use real product photos, swap `<StringArt design=…>` for `next/image` in `ProductCard.tsx` and the product page.

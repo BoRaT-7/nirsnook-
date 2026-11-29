@@ -1,0 +1,388 @@
+export type Category = {
+  slug: string;
+  name: string;
+  design: string;
+  blurb: string;
+};
+
+export type Product = {
+  slug: string;
+  name: string;
+  category: string;
+  design: string;
+  price: number;
+  oldPrice?: number;
+  rating: number;
+  reviews: number;
+  badge?: string;
+  featured?: boolean;
+  isNew?: boolean;
+  description: string;
+};
+
+export const CATEGORIES: Category[] = [
+  { slug: "hearts", name: "Hearts", design: "heart", blurb: "Red, pink and romantic heart pieces" },
+  { slug: "nature", name: "Nature", design: "tree", blurb: "Trees, lotus, moon and mountains" },
+  { slug: "animals", name: "Animals", design: "deer", blurb: "Geometric deer, fox and paw prints" },
+  { slug: "quotes", name: "Quotes", design: "dream-big", blurb: "Words that inspire every morning" },
+  { slug: "landmarks", name: "Landmarks", design: "eiffel", blurb: "World icons stitched in thread" },
+  { slug: "initials", name: "Initials", design: "inc", blurb: "Monograms and name boards" },
+  { slug: "butterfly", name: "Butterfly", design: "butterfly", blurb: "Colourful winged beauties" },
+  { slug: "gifts", name: "Gifts", design: "mandala", blurb: "Ready-to-gift pieces for loved ones" },
+];
+
+export const SIZES = [
+  { id: "s", label: 'Small · 12×12"', extra: 0 },
+  { id: "m", label: 'Medium · 16×16"', extra: 400 },
+  { id: "l", label: 'Large · 20×20"', extra: 900 },
+] as const;
+
+export type SizeId = (typeof SIZES)[number]["id"];
+
+export const PRODUCTS: Product[] = [
+  {
+    slug: "red-heart-string-art",
+    name: "Red Heart String Art",
+    category: "hearts",
+    design: "heart",
+    price: 1499,
+    oldPrice: 1799,
+    rating: 4.9,
+    reviews: 120,
+    badge: "Bestseller",
+    featured: true,
+    description:
+      "Our most-loved piece. Hundreds of hand-wound crimson threads pulled across a stained pine board to form a bold, glowing heart. Perfect for bedrooms, anniversaries and Valentine's Day.",
+  },
+  {
+    slug: "love-heart-board",
+    name: "Love Heart Board",
+    category: "hearts",
+    design: "heart-love",
+    price: 1899,
+    oldPrice: 2199,
+    rating: 4.9,
+    reviews: 88,
+    badge: "Signature",
+    description:
+      "A red thread heart paired with a flowing white 'Love' script — the piece from our hero banner. A warm statement for living rooms and wedding gifts.",
+  },
+  {
+    slug: "double-hearts",
+    name: "Double Hearts",
+    category: "hearts",
+    design: "double-hearts",
+    price: 1599,
+    rating: 4.7,
+    reviews: 54,
+    description: "Two overlapping hearts in red and blush pink — a sweet symbol of two lives woven together.",
+  },
+  {
+    slug: "pink-heart-glow",
+    name: "Pink Heart Glow",
+    category: "hearts",
+    design: "heart-pink",
+    price: 1299,
+    rating: 4.6,
+    reviews: 31,
+    isNew: true,
+    description: "Soft pink threads with a white inner heart on a walnut-toned board. Lovely for nurseries and girls' rooms.",
+  },
+  {
+    slug: "tree-of-life",
+    name: "Tree of Life",
+    category: "nature",
+    design: "tree",
+    price: 1499,
+    rating: 4.8,
+    reviews: 95,
+    featured: true,
+    description:
+      "Layered green canopy threads above a golden trunk, on a round natural-wood board. A symbol of growth, family and strength.",
+  },
+  {
+    slug: "lotus-bloom",
+    name: "Lotus Bloom",
+    category: "nature",
+    design: "lotus",
+    price: 1399,
+    rating: 4.7,
+    reviews: 42,
+    description: "A seven-petal lotus in pink and blush with a golden heart, floating on teal water lines.",
+  },
+  {
+    slug: "moon-and-stars",
+    name: "Moon & Stars",
+    category: "nature",
+    design: "moon",
+    price: 1299,
+    rating: 4.8,
+    reviews: 66,
+    isNew: true,
+    description: "A golden crescent moon with sparkling stars — a calm, dreamy piece for bedrooms and Eid décor.",
+  },
+  {
+    slug: "mountain-sunrise",
+    name: "Mountain Sunrise",
+    category: "nature",
+    design: "mountain",
+    price: 1599,
+    rating: 4.6,
+    reviews: 28,
+    description: "Snow-capped peaks and an orange rising sun for adventurers and travellers.",
+  },
+  {
+    slug: "butterfly-art",
+    name: "Butterfly Art",
+    category: "butterfly",
+    design: "butterfly",
+    price: 1299,
+    rating: 4.8,
+    reviews: 87,
+    featured: true,
+    description: "Scarlet wings with golden highlights. Every wing is filled by hand with over 150 thread passes.",
+  },
+  {
+    slug: "blue-morpho-butterfly",
+    name: "Blue Morpho Butterfly",
+    category: "butterfly",
+    design: "butterfly-blue",
+    price: 1399,
+    rating: 4.7,
+    reviews: 39,
+    description: "Inspired by the shimmering blue morpho — ocean blue and teal threads on walnut.",
+  },
+  {
+    slug: "monarch-butterfly",
+    name: "Monarch Butterfly",
+    category: "butterfly",
+    design: "butterfly-monarch",
+    price: 1399,
+    rating: 4.6,
+    reviews: 22,
+    isNew: true,
+    description: "Bright orange monarch wings with dark accents on a light maple board.",
+  },
+  {
+    slug: "allah-name",
+    name: "Allah Name",
+    category: "quotes",
+    design: "allah",
+    price: 1499,
+    rating: 4.9,
+    reviews: 102,
+    featured: true,
+    badge: "Popular",
+    description: "Elegant Arabic calligraphy of 'Allah' in golden thread — a serene, spiritual centrepiece for any home.",
+  },
+  {
+    slug: "dream-big",
+    name: "Dream Big",
+    category: "quotes",
+    design: "dream-big",
+    price: 1299,
+    rating: 4.9,
+    reviews: 90,
+    featured: true,
+    description: "Hand-lettered 'Dream Big' with golden stars. A daily dose of motivation for desks and study rooms.",
+  },
+  {
+    slug: "home-sweet-home",
+    name: "Home Sweet Home",
+    category: "quotes",
+    design: "home",
+    price: 1199,
+    rating: 4.7,
+    reviews: 47,
+    description: "A cosy 'Home' script with a tiny red heart — ideal for entryways and housewarming gifts.",
+  },
+  {
+    slug: "be-kind",
+    name: "Be Kind",
+    category: "quotes",
+    design: "be-kind",
+    price: 1099,
+    rating: 4.6,
+    reviews: 19,
+    description: "A gentle reminder in white and gold thread on a walnut board.",
+  },
+  {
+    slug: "deer-art",
+    name: "Deer Art",
+    category: "animals",
+    design: "deer",
+    price: 1499,
+    rating: 4.8,
+    reviews: 78,
+    featured: true,
+    description: "A geometric deer head with sweeping antlers, outlined in golden thread. Minimal, modern and striking.",
+  },
+  {
+    slug: "geometric-fox",
+    name: "Geometric Fox",
+    category: "animals",
+    design: "fox",
+    price: 1399,
+    rating: 4.7,
+    reviews: 36,
+    description: "A clever orange fox with white cheeks — a playful accent for kids' rooms and studios.",
+  },
+  {
+    slug: "paw-print",
+    name: "Paw Print",
+    category: "animals",
+    design: "paw",
+    price: 999,
+    rating: 4.8,
+    reviews: 58,
+    description: "For pet lovers — a bold paw print you can personalise with your pet's name.",
+  },
+  {
+    slug: "eiffel-tower",
+    name: "Eiffel Tower",
+    category: "landmarks",
+    design: "eiffel",
+    price: 1699,
+    rating: 4.8,
+    reviews: 44,
+    description: "The Paris icon in crisp white thread, framed by a golden city skyline.",
+  },
+  {
+    slug: "taj-mahal",
+    name: "Taj Mahal",
+    category: "landmarks",
+    design: "taj",
+    price: 1799,
+    rating: 4.7,
+    reviews: 27,
+    description: "The famous dome and minarets in white and gold — a timeless symbol of love.",
+  },
+  {
+    slug: "city-skyline",
+    name: "City Skyline",
+    category: "landmarks",
+    design: "skyline",
+    price: 1599,
+    rating: 4.5,
+    reviews: 15,
+    isNew: true,
+    description: "A modern skyline of cream and golden towers — great for offices and workspaces.",
+  },
+  {
+    slug: "inc-initials",
+    name: "INC Initials",
+    category: "initials",
+    design: "inc",
+    price: 1299,
+    rating: 4.8,
+    reviews: 33,
+    description: "Bold serif initials between golden rules. Send us any three letters at checkout.",
+  },
+  {
+    slug: "letter-a-monogram",
+    name: "Monogram Letter",
+    category: "initials",
+    design: "letter-a",
+    price: 999,
+    rating: 4.7,
+    reviews: 41,
+    description: "A single statement letter with a tiny heart. Choose any letter A–Z.",
+  },
+  {
+    slug: "couple-initials",
+    name: "Couple Initials Heart",
+    category: "initials",
+    design: "couple",
+    price: 1499,
+    rating: 4.9,
+    reviews: 62,
+    badge: "Gift pick",
+    description: "Your initials inside a red thread heart — the perfect wedding or anniversary present.",
+  },
+  {
+    slug: "mandala-circle",
+    name: "Mandala Circle",
+    category: "gifts",
+    design: "mandala",
+    price: 1699,
+    rating: 4.8,
+    reviews: 29,
+    description: "A mesmerising geometric mandala of red and gold thread on a round board.",
+  },
+  {
+    slug: "mom-love",
+    name: "Mom with Love",
+    category: "gifts",
+    design: "mom",
+    price: 1199,
+    rating: 4.9,
+    reviews: 71,
+    description: "Say thank you to the most important person — 'Mom' in white script with a red heart.",
+  },
+  {
+    slug: "family-board",
+    name: "Family Heart",
+    category: "gifts",
+    design: "family",
+    price: 1599,
+    rating: 4.8,
+    reviews: 38,
+    description: "A red heart above 'Family' lettering — the heart of every home.",
+  },
+];
+
+export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
+export const getCategory = (slug: string) => CATEGORIES.find((c) => c.slug === slug);
+export const categoryCount = (slug: string) => PRODUCTS.filter((p) => p.category === slug).length;
+
+export const TESTIMONIALS = [
+  {
+    name: "Rahat Islam",
+    city: "Dhaka",
+    text: "Absolutely loved the quality! The string art piece is even more beautiful in person. Highly recommended!",
+    rating: 5,
+    product: "Red Heart String Art",
+  },
+  {
+    name: "Nusrat Jahan",
+    city: "Chattogram",
+    text: "I ordered a custom piece with our initials for our anniversary. My husband was speechless — thank you StringArt!",
+    rating: 5,
+    product: "Couple Initials Heart",
+  },
+  {
+    name: "Tanvir Ahmed",
+    city: "Sylhet",
+    text: "The Allah Name calligraphy looks stunning in our drawing room. Packaging was safe and delivery was quick.",
+    rating: 5,
+    product: "Allah Name",
+  },
+  {
+    name: "Farzana Akter",
+    city: "Khulna",
+    text: "Bought the Tree of Life for my mother. The colours are vibrant and you can see the care in every nail.",
+    rating: 5,
+    product: "Tree of Life",
+  },
+];
+
+export const GALLERY = [
+  { design: "heart", title: "Red Heart", category: "hearts" },
+  { design: "home", title: "Home Sweet Home", category: "quotes" },
+  { design: "tree", title: "Tree of Life", category: "nature" },
+  { design: "butterfly", title: "Scarlet Butterfly", category: "butterfly" },
+  { design: "moon", title: "Moon & Stars", category: "nature" },
+  { design: "couple", title: "Couple Initials", category: "initials" },
+  { design: "dream-big", title: "Dream Big", category: "quotes" },
+  { design: "eiffel", title: "Eiffel Tower", category: "landmarks" },
+  { design: "mandala", title: "Mandala", category: "gifts" },
+  { design: "fox", title: "Geometric Fox", category: "animals" },
+  { design: "lotus", title: "Lotus Bloom", category: "nature" },
+  { design: "allah", title: "Allah Calligraphy", category: "quotes" },
+  { design: "butterfly-blue", title: "Blue Morpho", category: "butterfly" },
+  { design: "taj", title: "Taj Mahal", category: "landmarks" },
+  { design: "deer", title: "Deer Head", category: "animals" },
+  { design: "heart-love", title: "Love Board", category: "hearts" },
+  { design: "mom", title: "For Mom", category: "gifts" },
+  { design: "mountain", title: "Mountain Sunrise", category: "nature" },
+];

@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand: #8a3b12;
+  --color-brand-dark: #6b2b0b;
+  --color-brand-light: #b0592a;
+  --color-cream: #fdf6ee;
+  --color-peach: #f9e4cf;
+  --color-peach-dark: #f1cfae;
+  --color-cocoa: #2b1910;
+  --color-cocoa-light: #3c2418;
+  --color-ink: #2a1a12;
+  --color-muted: #7a6458;
+  --color-heart: #d62b2b;
+  --color-gold: #e2a93b;
+  --color-leaf: #5c9a3a;
+
+  --shadow-card: 0 6px 24px -8px rgb(74 38 16 / 0.25);
+  --shadow-soft: 0 2px 12px -4px rgb(74 38 16 / 0.18);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-script: var(--font-dancing), cursive;
+  --font-arabic: var(--font-amiri), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* Faint paper texture used behind sections */
+.bg-paper {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgb(249 228 207 / 0.7), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgb(241 207 174 / 0.45), transparent 40%);
+}
+
+/* String-art "drawing" animation used in the Watch Video modal */
+@keyframes thread-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.thread-anim {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: thread-draw 0.6s ease-out forwards;
+}
+@keyframes nail-pop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.nail-anim {
+  opacity: 0;
+  animation: nail-pop 0.8s ease-out forwards;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-toast {
+  animation: toast-in 0.25s ease-out both;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thread-anim,
+  .nail-anim,
+  .animate-fade-up,
+  .animate-toast {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
